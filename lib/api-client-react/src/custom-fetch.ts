@@ -44,6 +44,14 @@ export function setAuthTokenGetter(getter: AuthTokenGetter | null): void {
   _authTokenGetter = getter;
 }
 
+// Automatically use blood_donor_token from localStorage if no getter is set
+const defaultAuthTokenGetter: AuthTokenGetter = () => {
+  if (typeof window !== "undefined" && window.localStorage) {
+    return window.localStorage.getItem("blood_donor_token");
+  }
+  return null;
+};
+
 function isRequest(input: RequestInfo | URL): input is Request {
   return typeof Request !== "undefined" && input instanceof Request;
 }
@@ -351,8 +359,9 @@ export async function customFetch<T = unknown>(
 
   // Attach bearer token when an auth getter is configured and no
   // Authorization header has been explicitly provided.
-  if (_authTokenGetter && !headers.has("authorization")) {
-    const token = await _authTokenGetter();
+  const activeTokenGetter = _authTokenGetter || defaultAuthTokenGetter;
+  if (activeTokenGetter && !headers.has("authorization")) {
+    const token = await activeTokenGetter();
     if (token) {
       headers.set("authorization", `Bearer ${token}`);
     }

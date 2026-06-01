@@ -1,0 +1,105 @@
+Build a complete Blood Donor Management System as a full-stack web application using React + Vite for the frontend, Node.js + Express for the backend, and MongoDB for the database.
+
+Requirements:
+
+Frontend:
+
+* Modern and responsive UI using Tailwind CSS.
+* Professional dashboard design.
+* Mobile, tablet, and desktop responsive.
+* Attractive color scheme with animations.
+* Navigation bar and footer.
+
+Authentication:
+
+* Admin login page.
+* Secure JWT authentication.
+* Protected routes.
+
+Donor Management:
+
+* Add donor.
+* Edit donor details.
+* Delete donor.
+* View donor details.
+* Search donors by name, city, phone number, and blood group.
+* Filter donors by blood group.
+* Display donor cards in a modern layout.
+
+Donor Fields:
+
+* Full Name
+* Age
+* Gender
+* Blood Group
+* Phone Number
+* Email
+* Address
+* City
+* Last Donation Date
+* Availability Status
+
+Dashboard:
+
+* Total Donors Count
+* Available Donors Count
+* Blood Group Statistics
+* Recent Registrations
+* Charts and Graphs
+
+Backend:
+
+* REST API using Express.
+* Proper folder structure.
+* MVC architecture.
+* Error handling middleware.
+* Validation using Express Validator.
+* Environment variables using dotenv.
+
+Database:
+
+* MongoDB with Mongoose.
+* Proper schema design.
+* CRUD operations.
+
+Additional Features:
+
+* Pagination.
+* Sorting.
+* Loading spinners.
+* Toast notifications.
+* Confirmation dialog before deleting.
+* Search and filter combined.
+* Export donor list to CSV.
+
+Project Structure:
+Frontend:
+src/
+components/
+pages/
+services/
+context/
+hooks/
+assets/
+
+Backend:
+controllers/
+models/
+routes/
+middleware/
+config/
+server.js
+
+Deliverables:
+
+1. Complete source code.
+2. All frontend and backend files.
+3. MongoDB schema.
+4. API routes.
+5. Installation instructions.
+6. .env example file.
+7. README.md.
+8. No placeholder code.
+9. Application should run successfully without errors.
+
+Generate the entire project file-by-file with code for every file.
