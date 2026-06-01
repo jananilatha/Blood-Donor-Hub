@@ -13,6 +13,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Form, FormControl, FormField, FormItem, FormMessage, FormLabel } from "@/components/ui/form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PublicNavbar } from "@/components/public-navbar";
+import { PublicFooter } from "@/components/public-footer";
 
 const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
 
@@ -65,15 +67,10 @@ export default function BloodRequestForm() {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen bg-background flex flex-col">
-        <header className="bg-card border-b py-4">
-          <div className="container mx-auto px-4 flex items-center gap-2 text-primary">
-            <Droplet className="w-6 h-6 fill-current" />
-            <span className="font-bold text-xl">BloodCenter</span>
-          </div>
-        </header>
+      <div className="min-h-screen bg-background flex flex-col font-sans">
+        <PublicNavbar />
         <main className="flex-1 flex items-center justify-center p-4">
-          <div className="max-w-md w-full text-center space-y-6">
+          <div className="max-w-md w-full text-center space-y-6 bg-card p-10 rounded-2xl shadow-sm border">
             <div className="mx-auto w-24 h-24 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-6">
               <CheckCircle2 className="w-12 h-12" />
             </div>
@@ -81,49 +78,38 @@ export default function BloodRequestForm() {
             <p className="text-lg text-muted-foreground">
               Your blood request has been received. Our team will contact available donors in your area and notify you shortly.
             </p>
-            <div className="pt-8">
-              <Link href="/search">
-                <Button size="lg" className="w-full">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
+            <div className="pt-8 flex flex-col gap-4">
+              <Link href="/blood-availability">
+                <Button size="lg" className="w-full h-12 text-lg">
                   Back to Donor Search
+                </Button>
+              </Link>
+              <Link href="/">
+                <Button size="lg" variant="outline" className="w-full h-12 text-lg">
+                  Return Home
                 </Button>
               </Link>
             </div>
           </div>
         </main>
+        <PublicFooter />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-muted/30 flex flex-col">
-      <header className="bg-card border-b py-4 sticky top-0 z-10">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center gap-2 text-primary">
-            <Droplet className="w-6 h-6 fill-current" />
-            <span className="font-bold text-xl">BloodCenter</span>
-          </div>
-          <Link href="/search">
-            <Button variant="ghost" size="sm" className="hidden sm:flex">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Search
-            </Button>
-            <Button variant="ghost" size="icon" className="sm:hidden">
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-          </Link>
-        </div>
-      </header>
+    <div className="min-h-screen bg-muted/30 flex flex-col font-sans">
+      <PublicNavbar />
 
-      <main className="flex-1 container mx-auto px-4 py-8">
-        <Card className="max-w-2xl mx-auto shadow-lg border-t-4 border-t-primary">
-          <CardHeader className="text-center pb-8 pt-8">
+      <main className="flex-1 container mx-auto px-4 py-12 max-w-3xl">
+        <Card className="shadow-lg border-t-4 border-t-rose-500 bg-card">
+          <CardHeader className="text-center pb-8 pt-10 border-b border-border/50">
             <CardTitle className="text-3xl font-bold">Request Blood</CardTitle>
             <CardDescription className="text-base mt-2">
               Fill out this form to request blood. We'll notify matching donors in your area.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 
@@ -287,16 +273,16 @@ export default function BloodRequestForm() {
                   )}
                 />
 
-                <div className="pt-4">
+                <div className="pt-6">
                   <Button 
                     type="submit" 
-                    className="w-full h-12 text-lg" 
+                    className="w-full h-14 text-lg bg-rose-600 hover:bg-rose-700 font-semibold" 
                     disabled={submitMutation.isPending}
                     data-testid="button-submit"
                   >
                     {submitMutation.isPending ? "Submitting Request..." : "Submit Blood Request"}
                   </Button>
-                  <p className="text-center text-xs text-muted-foreground mt-4">
+                  <p className="text-center text-sm text-muted-foreground mt-4">
                     By submitting this form, you agree to allow us to share these details with potential donors in our network.
                   </p>
                 </div>
@@ -305,6 +291,8 @@ export default function BloodRequestForm() {
           </CardContent>
         </Card>
       </main>
+      
+      <PublicFooter />
     </div>
   );
 }

@@ -257,6 +257,32 @@ export const SearchPublicDonorsResponse = zod.object({
 
 
 /**
+ * @summary Public donor self-registration (no auth)
+ */
+export const registerPublicDonorBodyFullNameMin = 2;
+
+export const registerPublicDonorBodyAgeMin = 18;
+export const registerPublicDonorBodyAgeMax = 65;
+
+export const registerPublicDonorBodyPhoneMin = 7;
+
+
+
+export const RegisterPublicDonorBody = zod.object({
+  "fullName": zod.string().min(registerPublicDonorBodyFullNameMin),
+  "age": zod.number().min(registerPublicDonorBodyAgeMin).max(registerPublicDonorBodyAgeMax),
+  "gender": zod.enum(['male', 'female', 'other']),
+  "bloodGroup": zod.enum(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']),
+  "phone": zod.string().min(registerPublicDonorBodyPhoneMin),
+  "email": zod.string().email(),
+  "address": zod.string(),
+  "city": zod.string(),
+  "lastDonationDate": zod.string().nullish(),
+  "available": zod.boolean()
+})
+
+
+/**
  * @summary Submit a blood request (no auth)
  */
 export const submitBloodRequestBodyPatientNameMin = 2;
@@ -286,7 +312,7 @@ export const listBloodRequestsQueryLimitDefault = 12;
 export const ListBloodRequestsQueryParams = zod.object({
   "page": zod.coerce.number().default(listBloodRequestsQueryPageDefault),
   "limit": zod.coerce.number().default(listBloodRequestsQueryLimitDefault),
-  "status": zod.enum(['pending', 'fulfilled', 'cancelled']).optional(),
+  "status": zod.enum(['pending', 'approved', 'fulfilled', 'cancelled']).optional(),
   "bloodGroup": zod.coerce.string().optional(),
   "urgency": zod.coerce.string().optional()
 })
@@ -302,7 +328,7 @@ export const ListBloodRequestsResponse = zod.object({
   "hospital": zod.string().nullish(),
   "urgency": zod.enum(['critical', 'urgent', 'normal']),
   "message": zod.string().nullish(),
-  "status": zod.enum(['pending', 'fulfilled', 'cancelled']),
+  "status": zod.enum(['pending', 'approved', 'fulfilled', 'cancelled']),
   "createdAt": zod.string()
 })),
   "total": zod.number(),
@@ -320,7 +346,7 @@ export const UpdateBloodRequestParams = zod.object({
 })
 
 export const UpdateBloodRequestBody = zod.object({
-  "status": zod.enum(['pending', 'fulfilled', 'cancelled']).optional(),
+  "status": zod.enum(['pending', 'approved', 'fulfilled', 'cancelled']).optional(),
   "message": zod.string().nullish()
 })
 
@@ -334,7 +360,7 @@ export const UpdateBloodRequestResponse = zod.object({
   "hospital": zod.string().nullish(),
   "urgency": zod.enum(['critical', 'urgent', 'normal']),
   "message": zod.string().nullish(),
-  "status": zod.enum(['pending', 'fulfilled', 'cancelled']),
+  "status": zod.enum(['pending', 'approved', 'fulfilled', 'cancelled']),
   "createdAt": zod.string()
 })
 

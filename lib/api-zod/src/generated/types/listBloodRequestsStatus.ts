@@ -11,6 +11,7 @@ export type ListBloodRequestsStatus = typeof ListBloodRequestsStatus[keyof typeo
 
 export const ListBloodRequestsStatus = {
   pending: 'pending',
+  approved: 'approved',
   fulfilled: 'fulfilled',
   cancelled: 'cancelled',
 } as const;

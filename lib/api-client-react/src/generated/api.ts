@@ -970,6 +970,77 @@ export function useSearchPublicDonors<TData = Awaited<ReturnType<typeof searchPu
 
 
 
+export const getRegisterPublicDonorUrl = () => {
+
+
+
+
+  return `/api/public/donors`
+}
+
+/**
+ * @summary Public donor self-registration (no auth)
+ */
+export const registerPublicDonor = async (donorInput: DonorInput, options?: RequestInit): Promise<Donor> => {
+
+  return customFetch<Donor>(getRegisterPublicDonorUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      donorInput,)
+  }
+);}
+
+
+
+
+export const getRegisterPublicDonorMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerPublicDonor>>, TError,{data: BodyType<DonorInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof registerPublicDonor>>, TError,{data: BodyType<DonorInput>}, TContext> => {
+
+const mutationKey = ['registerPublicDonor'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof registerPublicDonor>>, {data: BodyType<DonorInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  registerPublicDonor(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RegisterPublicDonorMutationResult = NonNullable<Awaited<ReturnType<typeof registerPublicDonor>>>
+    export type RegisterPublicDonorMutationBody = BodyType<DonorInput>
+    export type RegisterPublicDonorMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Public donor self-registration (no auth)
+ */
+export const useRegisterPublicDonor = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerPublicDonor>>, TError,{data: BodyType<DonorInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof registerPublicDonor>>,
+        TError,
+        {data: BodyType<DonorInput>},
+        TContext
+      > => {
+      return useMutation(getRegisterPublicDonorMutationOptions(options));
+    }
+
 export const getSubmitBloodRequestUrl = () => {
 
 

@@ -210,6 +210,7 @@ export type BloodRequestStatus = typeof BloodRequestStatus[keyof typeof BloodReq
 
 export const BloodRequestStatus = {
   pending: 'pending',
+  approved: 'approved',
   fulfilled: 'fulfilled',
   cancelled: 'cancelled',
 } as const;
@@ -275,6 +276,7 @@ export type BloodRequestUpdateStatus = typeof BloodRequestUpdateStatus[keyof typ
 
 export const BloodRequestUpdateStatus = {
   pending: 'pending',
+  approved: 'approved',
   fulfilled: 'fulfilled',
   cancelled: 'cancelled',
 } as const;
@@ -370,6 +372,7 @@ export type ListBloodRequestsStatus = typeof ListBloodRequestsStatus[keyof typeo
 
 export const ListBloodRequestsStatus = {
   pending: 'pending',
+  approved: 'approved',
   fulfilled: 'fulfilled',
   cancelled: 'cancelled',
 } as const;

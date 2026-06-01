@@ -18,7 +18,6 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   };
 
   const navItems = [
-    { href: "/home", icon: Droplet, label: "Home" },
     { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
     { href: "/requests", icon: Activity, label: "Blood Requests" },
     { href: "/donors", icon: Users, label: "Donors" },
@@ -45,6 +44,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="p-4 border-t border-sidebar-border space-y-4">
+          <Link href="/">
+            <Button variant="outline" className="w-full justify-start text-sidebar-foreground mb-4">
+              <Droplet className="w-4 h-4 mr-2" />
+              Public Site
+            </Button>
+          </Link>
           <div className="flex items-center justify-between text-xs text-muted-foreground px-2">
             <span className="flex items-center gap-1.5">
               <Activity className="w-3.5 h-3.5" /> API Status

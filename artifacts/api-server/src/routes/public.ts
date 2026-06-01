@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { db, donorsTable, bloodRequestsTable } from "@workspace/db";
 import { eq, and, ilike, or, desc, count } from "drizzle-orm";
-import { SearchPublicDonorsQueryParams, SubmitBloodRequestBody } from "@workspace/api-zod";
+import { SearchPublicDonorsQueryParams, SubmitBloodRequestBody, RegisterPublicDonorBody } from "@workspace/api-zod";
 
 const router = Router();
 
@@ -49,6 +49,25 @@ router.get("/public/donors", async (req, res) => {
 
   const total = totalResult[0]?.count ?? 0;
   res.json({ data, total, page, limit, totalPages: Math.ceil(total / limit) });
+});
+
+router.post("/public/donors", async (req, res) => {
+  const parsed = RegisterPublicDonorBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Validation failed", details: parsed.error.issues });
+    return;
+  }
+
+  const { lastDonationDate, ...rest } = parsed.data;
+  const [donor] = await db
+    .insert(donorsTable)
+    .values({
+      ...rest,
+      lastDonationDate: lastDonationDate ?? null,
+    })
+    .returning();
+
+  res.status(201).json(donor);
 });
 
 router.post("/public/requests", async (req, res) => {

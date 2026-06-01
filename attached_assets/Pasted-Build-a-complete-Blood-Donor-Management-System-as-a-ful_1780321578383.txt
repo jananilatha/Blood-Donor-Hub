@@ -1,0 +1,193 @@
+Build a complete Blood Donor Management System as a full-stack web application using React + Vite, Node.js, Express, MongoDB, and Tailwind CSS.
+
+IMPORTANT:
+
+* Do NOT open directly to the dashboard.
+* The first page must be a professional public landing page.
+* Only the Admin Dashboard should require login.
+* Public users should NOT need an account or login.
+
+APPLICATION FLOW
+
+1. PUBLIC LANDING PAGE
+   Create a modern responsive homepage with:
+
+* Hero section
+* Blood donation awareness banner
+* Professional design
+* Navigation bar
+* Footer
+
+Navbar should contain:
+
+* Home
+* Become a Donor
+* Request Blood
+* Blood Availability
+* Admin Login
+
+Hero buttons:
+
+* Become a Donor
+* Request Blood
+* Check Blood Availability
+
+2. DONOR REGISTRATION PAGE
+   Anyone can register as a donor without logging in.
+
+Fields:
+
+* Full Name
+* Age
+* Gender
+* Blood Group
+* Phone Number
+* Email
+* Address
+* City
+* Last Donation Date
+* Available to Donate (Yes/No)
+
+Features:
+
+* Form validation
+* Success message after registration
+* Save donor data in MongoDB
+
+3. BLOOD REQUEST PAGE
+   Anyone can request blood without logging in.
+
+Fields:
+
+* Patient Name
+* Blood Group Required
+* Units Required
+* Hospital Name
+* City
+* Contact Person
+* Contact Number
+* Required Date
+* Emergency Level
+* Additional Notes
+
+Features:
+
+* Store requests in MongoDB
+* Show success notification
+
+4. BLOOD AVAILABILITY PAGE
+   Users can search available donors.
+
+Filters:
+
+* Blood Group
+* City
+
+Display:
+
+* Donor Name
+* Blood Group
+* City
+* Contact Number
+* Availability Status
+
+5. ADMIN LOGIN
+   Create a separate Admin Login page.
+
+Default Credentials:
+Username: admin
+Password: admin123
+
+Use JWT Authentication.
+
+6. ADMIN DASHBOARD
+   Only accessible after login.
+
+Dashboard should show:
+
+* Total Donors
+* Total Blood Requests
+* Available Donors
+* Pending Requests
+* Blood Group Statistics
+* Recent Donor Registrations
+* Recent Blood Requests
+
+7. DONOR MANAGEMENT
+   Admin can:
+
+* View donors
+* Search donors
+* Filter donors
+* Edit donors
+* Delete donors
+
+8. BLOOD REQUEST MANAGEMENT
+   Admin can:
+
+* View requests
+* Approve requests
+* Mark requests as Fulfilled
+* Delete requests
+
+Request Status:
+
+* Pending
+* Approved
+* Fulfilled
+
+9. MODERN UI
+   Use:
+
+* Tailwind CSS
+* Responsive Design
+* Cards
+* Tables
+* Modals
+* Loading Spinners
+* Toast Notifications
+* Professional Blood Donation Theme
+
+10. BACKEND
+    Use:
+
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+* JWT Authentication
+* MVC Architecture
+* Error Handling Middleware
+* Environment Variables
+
+11. PROJECT STRUCTURE
+
+Frontend:
+src/
+components/
+pages/
+services/
+context/
+hooks/
+assets/
+
+Backend:
+controllers/
+models/
+routes/
+middleware/
+config/
+server.js
+
+12. FINAL REQUIREMENTS
+
+* Generate complete code for every file.
+* Install all required dependencies.
+* Create MongoDB schemas.
+* Create API routes.
+* Fix build errors automatically.
+* Ensure application runs successfully.
+* Provide .env example.
+* Provide README.md.
+* Do not generate placeholder code.
+* Deliver a fully working project ready for deployment.

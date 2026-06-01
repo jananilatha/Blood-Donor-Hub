@@ -11,6 +11,7 @@ export type BloodRequestUpdateStatus = typeof BloodRequestUpdateStatus[keyof typ
 
 export const BloodRequestUpdateStatus = {
   pending: 'pending',
+  approved: 'approved',
   fulfilled: 'fulfilled',
   cancelled: 'cancelled',
 } as const;

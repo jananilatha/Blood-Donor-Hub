@@ -331,6 +331,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/PublicDonorListResponse"
+    post:
+      operationId: registerPublicDonor
+      tags: [public]
+      summary: Public donor self-registration (no auth)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonorInput"
+      responses:
+        "201":
+          description: Donor registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donor"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 
   /public/requests:
     post:
@@ -379,7 +402,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [pending, fulfilled, cancelled]
+            enum: [pending, approved, fulfilled, cancelled]
         - name: bloodGroup
           in: query
           schema:
@@ -726,7 +749,7 @@ components:
           type: ["string", "null"]
         status:
           type: string
-          enum: [pending, fulfilled, cancelled]
+          enum: [pending, approved, fulfilled, cancelled]
         createdAt:
           type: string
 
@@ -760,7 +783,7 @@ components:
       properties:
         status:
           type: string
-          enum: [pending, fulfilled, cancelled]
+          enum: [pending, approved, fulfilled, cancelled]
         message:
           type: ["string", "null"]
 
