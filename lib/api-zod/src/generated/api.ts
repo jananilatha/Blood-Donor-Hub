@@ -227,6 +227,131 @@ export const GetDashboardStatsResponse = zod.object({
 
 
 /**
+ * @summary Public donor search (no auth)
+ */
+export const searchPublicDonorsQueryPageDefault = 1;
+export const searchPublicDonorsQueryLimitDefault = 12;
+
+export const SearchPublicDonorsQueryParams = zod.object({
+  "bloodGroup": zod.coerce.string().optional(),
+  "city": zod.coerce.string().optional(),
+  "search": zod.coerce.string().optional(),
+  "page": zod.coerce.number().default(searchPublicDonorsQueryPageDefault),
+  "limit": zod.coerce.number().default(searchPublicDonorsQueryLimitDefault)
+})
+
+export const SearchPublicDonorsResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.number(),
+  "fullName": zod.string(),
+  "bloodGroup": zod.string(),
+  "city": zod.string(),
+  "available": zod.boolean(),
+  "lastDonationDate": zod.string().nullish()
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "limit": zod.number(),
+  "totalPages": zod.number()
+})
+
+
+/**
+ * @summary Submit a blood request (no auth)
+ */
+export const submitBloodRequestBodyPatientNameMin = 2;
+
+export const submitBloodRequestBodyPhoneMin = 7;
+
+
+
+export const SubmitBloodRequestBody = zod.object({
+  "patientName": zod.string().min(submitBloodRequestBodyPatientNameMin),
+  "phone": zod.string().min(submitBloodRequestBodyPhoneMin),
+  "email": zod.string().nullish(),
+  "bloodGroup": zod.enum(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']),
+  "city": zod.string(),
+  "hospital": zod.string().nullish(),
+  "urgency": zod.enum(['critical', 'urgent', 'normal']),
+  "message": zod.string().nullish()
+})
+
+
+/**
+ * @summary List all blood requests (admin)
+ */
+export const listBloodRequestsQueryPageDefault = 1;
+export const listBloodRequestsQueryLimitDefault = 12;
+
+export const ListBloodRequestsQueryParams = zod.object({
+  "page": zod.coerce.number().default(listBloodRequestsQueryPageDefault),
+  "limit": zod.coerce.number().default(listBloodRequestsQueryLimitDefault),
+  "status": zod.enum(['pending', 'fulfilled', 'cancelled']).optional(),
+  "bloodGroup": zod.coerce.string().optional(),
+  "urgency": zod.coerce.string().optional()
+})
+
+export const ListBloodRequestsResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.number(),
+  "patientName": zod.string(),
+  "phone": zod.string(),
+  "email": zod.string().nullish(),
+  "bloodGroup": zod.enum(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']),
+  "city": zod.string(),
+  "hospital": zod.string().nullish(),
+  "urgency": zod.enum(['critical', 'urgent', 'normal']),
+  "message": zod.string().nullish(),
+  "status": zod.enum(['pending', 'fulfilled', 'cancelled']),
+  "createdAt": zod.string()
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "limit": zod.number(),
+  "totalPages": zod.number()
+})
+
+
+/**
+ * @summary Update blood request status (admin)
+ */
+export const UpdateBloodRequestParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateBloodRequestBody = zod.object({
+  "status": zod.enum(['pending', 'fulfilled', 'cancelled']).optional(),
+  "message": zod.string().nullish()
+})
+
+export const UpdateBloodRequestResponse = zod.object({
+  "id": zod.number(),
+  "patientName": zod.string(),
+  "phone": zod.string(),
+  "email": zod.string().nullish(),
+  "bloodGroup": zod.enum(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']),
+  "city": zod.string(),
+  "hospital": zod.string().nullish(),
+  "urgency": zod.enum(['critical', 'urgent', 'normal']),
+  "message": zod.string().nullish(),
+  "status": zod.enum(['pending', 'fulfilled', 'cancelled']),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a blood request (admin)
+ */
+export const DeleteBloodRequestParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteBloodRequestResponse = zod.object({
+  "message": zod.string()
+})
+
+
+/**
  * @summary Get recently registered donors
  */
 export const getRecentDonorsQueryLimitDefault = 5;

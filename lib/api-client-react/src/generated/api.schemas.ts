@@ -164,6 +164,135 @@ export interface DonorListResponse {
   totalPages: number;
 }
 
+export interface PublicDonor {
+  id: number;
+  fullName: string;
+  bloodGroup: string;
+  city: string;
+  available: boolean;
+  /** @nullable */
+  lastDonationDate?: string | null;
+}
+
+export interface PublicDonorListResponse {
+  data: PublicDonor[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export type BloodRequestBloodGroup = typeof BloodRequestBloodGroup[keyof typeof BloodRequestBloodGroup];
+
+
+export const BloodRequestBloodGroup = {
+  'A+': 'A+',
+  'A-': 'A-',
+  'B+': 'B+',
+  'B-': 'B-',
+  'AB+': 'AB+',
+  'AB-': 'AB-',
+  'O+': 'O+',
+  'O-': 'O-',
+} as const;
+
+export type BloodRequestUrgency = typeof BloodRequestUrgency[keyof typeof BloodRequestUrgency];
+
+
+export const BloodRequestUrgency = {
+  critical: 'critical',
+  urgent: 'urgent',
+  normal: 'normal',
+} as const;
+
+export type BloodRequestStatus = typeof BloodRequestStatus[keyof typeof BloodRequestStatus];
+
+
+export const BloodRequestStatus = {
+  pending: 'pending',
+  fulfilled: 'fulfilled',
+  cancelled: 'cancelled',
+} as const;
+
+export interface BloodRequest {
+  id: number;
+  patientName: string;
+  phone: string;
+  /** @nullable */
+  email?: string | null;
+  bloodGroup: BloodRequestBloodGroup;
+  city: string;
+  /** @nullable */
+  hospital?: string | null;
+  urgency: BloodRequestUrgency;
+  /** @nullable */
+  message?: string | null;
+  status: BloodRequestStatus;
+  createdAt: string;
+}
+
+export type BloodRequestInputBloodGroup = typeof BloodRequestInputBloodGroup[keyof typeof BloodRequestInputBloodGroup];
+
+
+export const BloodRequestInputBloodGroup = {
+  'A+': 'A+',
+  'A-': 'A-',
+  'B+': 'B+',
+  'B-': 'B-',
+  'AB+': 'AB+',
+  'AB-': 'AB-',
+  'O+': 'O+',
+  'O-': 'O-',
+} as const;
+
+export type BloodRequestInputUrgency = typeof BloodRequestInputUrgency[keyof typeof BloodRequestInputUrgency];
+
+
+export const BloodRequestInputUrgency = {
+  critical: 'critical',
+  urgent: 'urgent',
+  normal: 'normal',
+} as const;
+
+export interface BloodRequestInput {
+  /** @minLength 2 */
+  patientName: string;
+  /** @minLength 7 */
+  phone: string;
+  /** @nullable */
+  email?: string | null;
+  bloodGroup: BloodRequestInputBloodGroup;
+  city: string;
+  /** @nullable */
+  hospital?: string | null;
+  urgency: BloodRequestInputUrgency;
+  /** @nullable */
+  message?: string | null;
+}
+
+export type BloodRequestUpdateStatus = typeof BloodRequestUpdateStatus[keyof typeof BloodRequestUpdateStatus];
+
+
+export const BloodRequestUpdateStatus = {
+  pending: 'pending',
+  fulfilled: 'fulfilled',
+  cancelled: 'cancelled',
+} as const;
+
+export interface BloodRequestUpdate {
+  status?: BloodRequestUpdateStatus;
+  /** @nullable */
+  message?: string | null;
+}
+
+export interface BloodRequestListResponse {
+  data: BloodRequest[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 export interface BloodGroupStat {
   bloodGroup: string;
   count: number;
@@ -219,6 +348,31 @@ export type ExportDonorsParams = {
 bloodGroup?: string;
 available?: boolean;
 };
+
+export type SearchPublicDonorsParams = {
+bloodGroup?: string;
+city?: string;
+search?: string;
+page?: number;
+limit?: number;
+};
+
+export type ListBloodRequestsParams = {
+page?: number;
+limit?: number;
+status?: ListBloodRequestsStatus;
+bloodGroup?: string;
+urgency?: string;
+};
+
+export type ListBloodRequestsStatus = typeof ListBloodRequestsStatus[keyof typeof ListBloodRequestsStatus];
+
+
+export const ListBloodRequestsStatus = {
+  pending: 'pending',
+  fulfilled: 'fulfilled',
+  cancelled: 'cancelled',
+} as const;
 
 export type GetRecentDonorsParams = {
 limit?: number;

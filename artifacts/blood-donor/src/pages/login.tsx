@@ -37,7 +37,7 @@ export default function Login() {
         onSuccess: (res) => {
           localStorage.setItem("blood_donor_token", res.token);
           toast({ title: "Login successful", description: "Welcome back." });
-          setLocation("/dashboard");
+          setLocation("/home");
         },
         onError: (err) => {
           toast({ 

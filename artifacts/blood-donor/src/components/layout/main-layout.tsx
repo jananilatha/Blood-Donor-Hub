@@ -18,7 +18,9 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   };
 
   const navItems = [
+    { href: "/home", icon: Droplet, label: "Home" },
     { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+    { href: "/requests", icon: Activity, label: "Blood Requests" },
     { href: "/donors", icon: Users, label: "Donors" },
     { href: "/donors/new", icon: UserPlus, label: "Add Donor" },
   ];

@@ -16,6 +16,10 @@ tags:
     description: Donor management operations
   - name: dashboard
     description: Dashboard and statistics operations
+  - name: public
+    description: Public endpoints (no auth required)
+  - name: requests
+    description: Blood request management operations
 
 paths:
   /healthz:
@@ -292,6 +296,164 @@ paths:
               schema:
                 $ref: "#/components/schemas/DashboardStats"
 
+  /public/donors:
+    get:
+      operationId: searchPublicDonors
+      tags: [public]
+      summary: Public donor search (no auth)
+      parameters:
+        - name: bloodGroup
+          in: query
+          schema:
+            type: string
+        - name: city
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: Paginated list of available donors
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicDonorListResponse"
+
+  /public/requests:
+    post:
+      operationId: submitBloodRequest
+      tags: [public]
+      summary: Submit a blood request (no auth)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BloodRequestInput"
+      responses:
+        "201":
+          description: Blood request submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodRequest"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /requests:
+    get:
+      operationId: listBloodRequests
+      tags: [requests]
+      summary: List all blood requests (admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, fulfilled, cancelled]
+        - name: bloodGroup
+          in: query
+          schema:
+            type: string
+        - name: urgency
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Paginated list of blood requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodRequestListResponse"
+
+  /requests/{id}:
+    patch:
+      operationId: updateBloodRequest
+      tags: [requests]
+      summary: Update blood request status (admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BloodRequestUpdate"
+      responses:
+        "200":
+          description: Updated blood request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BloodRequest"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteBloodRequest
+      tags: [requests]
+      summary: Delete a blood request (admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /dashboard/recent:
     get:
       operationId: getRecentDonors
@@ -495,6 +657,121 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Donor"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+
+    PublicDonor:
+      type: object
+      required: [id, fullName, bloodGroup, city, available]
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        bloodGroup:
+          type: string
+        city:
+          type: string
+        available:
+          type: boolean
+        lastDonationDate:
+          type: ["string", "null"]
+
+    PublicDonorListResponse:
+      type: object
+      required: [data, total, page, limit, totalPages]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/PublicDonor"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+
+    BloodRequest:
+      type: object
+      required: [id, patientName, phone, bloodGroup, city, urgency, status, createdAt]
+      properties:
+        id:
+          type: integer
+        patientName:
+          type: string
+        phone:
+          type: string
+        email:
+          type: ["string", "null"]
+        bloodGroup:
+          type: string
+          enum: [A+, A-, B+, B-, AB+, AB-, O+, O-]
+        city:
+          type: string
+        hospital:
+          type: ["string", "null"]
+        urgency:
+          type: string
+          enum: [critical, urgent, normal]
+        message:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, fulfilled, cancelled]
+        createdAt:
+          type: string
+
+    BloodRequestInput:
+      type: object
+      required: [patientName, phone, bloodGroup, city, urgency]
+      properties:
+        patientName:
+          type: string
+          minLength: 2
+        phone:
+          type: string
+          minLength: 7
+        email:
+          type: ["string", "null"]
+        bloodGroup:
+          type: string
+          enum: [A+, A-, B+, B-, AB+, AB-, O+, O-]
+        city:
+          type: string
+        hospital:
+          type: ["string", "null"]
+        urgency:
+          type: string
+          enum: [critical, urgent, normal]
+        message:
+          type: ["string", "null"]
+
+    BloodRequestUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, fulfilled, cancelled]
+        message:
+          type: ["string", "null"]
+
+    BloodRequestListResponse:
+      type: object
+      required: [data, total, page, limit, totalPages]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/BloodRequest"
         total:
           type: integer
         page:

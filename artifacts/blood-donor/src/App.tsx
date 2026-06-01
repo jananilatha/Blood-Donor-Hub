@@ -10,6 +10,10 @@ import Donors from "@/pages/donors/index";
 import NewDonor from "@/pages/donors/new";
 import DonorDetail from "@/pages/donors/id";
 import EditDonor from "@/pages/donors/edit";
+import Home from "@/pages/home";
+import PublicSearch from "@/pages/search";
+import BloodRequestForm from "@/pages/request";
+import BloodRequests from "@/pages/requests";
 
 const queryClient = new QueryClient();
 
@@ -17,13 +21,22 @@ function Router() {
   return (
     <Switch>
       <Route path="/login" component={Login} />
+      <Route path="/search" component={PublicSearch} />
+      <Route path="/request" component={BloodRequestForm} />
+      
       <Route path="/">
-        <Redirect to="/dashboard" />
+        <Redirect to="/home" />
       </Route>
       
       {/* Protected Routes */}
+      <Route path="/home">
+        <ProtectedRoute><Home /></ProtectedRoute>
+      </Route>
       <Route path="/dashboard">
         <ProtectedRoute><Dashboard /></ProtectedRoute>
+      </Route>
+      <Route path="/requests">
+        <ProtectedRoute><BloodRequests /></ProtectedRoute>
       </Route>
       <Route path="/donors">
         <ProtectedRoute><Donors /></ProtectedRoute>
