@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useRegisterPublicDonor } from "@workspace/api-client-react";
 import { Heart, CheckCircle2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,7 +17,8 @@ import { PublicNavbar } from "@/components/public-navbar";
 import { PublicFooter } from "@/components/public-footer";
 
 const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as const;
-const genders = ['Male', 'Female', 'Other'] as const;
+const genders = ['male', 'female', 'other'] as const;
+const genderLabels: Record<string, string> = { male: 'Male', female: 'Female', other: 'Other' };
 
 const registrationSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -33,6 +35,7 @@ const registrationSchema = z.object({
 
 export default function BecomeDonor() {
   const registerMutation = useRegisterPublicDonor();
+  const { toast } = useToast();
   const [isSuccess, setIsSuccess] = useState(false);
 
   const form = useForm<z.infer<typeof registrationSchema>>({
@@ -62,6 +65,13 @@ export default function BecomeDonor() {
       {
         onSuccess: () => {
           setIsSuccess(true);
+        },
+        onError: () => {
+          toast({
+            title: "Registration failed",
+            description: "Something went wrong. Please check your details and try again.",
+            variant: "destructive",
+          });
         }
       }
     );
@@ -171,7 +181,7 @@ export default function BecomeDonor() {
                             </FormControl>
                             <SelectContent>
                               {genders.map(g => (
-                                <SelectItem key={g} value={g}>{g}</SelectItem>
+                                <SelectItem key={g} value={g}>{genderLabels[g]}</SelectItem>
                               ))}
                             </SelectContent>
                           </Select>
