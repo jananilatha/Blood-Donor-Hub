@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find Donor</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<a href="index.html">⬅ Back</a>
+
+<h1>🩸 Find Blood Donor</h1>
+
+<div class="container">
+
+  <select id="searchBlood">
+    <option value="">Select Blood Group</option>
+    <option>A+</option><option>B+</option><option>O+</option>
+    <option>A-</option><option>B-</option><option>O-</option>
+    <option>AB+</option><option>AB-</option>
+  </select>
+
+  <button onclick="searchDonors()">Search</button>
+
+  <p id="loading"></p>
+  <div id="results"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

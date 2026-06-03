@@ -1,0 +1,106 @@
+import { useState } from "react";
+function DonorForm() {
+  const [name, setName] = useState("");
+  const [donors, setDonors] = useState([]);
+  const handleRegister = () => {
+   setDonors([...donors, name]);
+  };
+  return (
+    <div
+      style={{
+        width: "400px",
+        margin: "30px auto",
+        padding: "20px",
+        backgroundColor: "white",
+        borderRadius: "10px",
+      }}
+    >
+      <h2 style={{ textAlign: "center", color: "darkred" }}>
+        Donor Registration
+      </h2>
+
+      <input
+       type="text"
+       placeholder="Full Name"
+       value={name}
+       onChange={(e) => setName(e.target.value)}
+       style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      />
+
+      <select
+        style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      >
+        <option>Select Blood Group</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+       <option>O-</option>
+      </select>
+      <input
+        type="text"
+        placeholder="City"
+        style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      />
+
+      <input
+        type="tel"
+        placeholder="Phone Number"
+        style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      />
+      <input
+        type="number"
+        placeholder="Age"
+        style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      />
+
+      <select
+       style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      >
+        <option>Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <input
+        type="date"
+        style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      />
+
+      <select
+        style={{ width: "100%", padding: "10px", marginTop: "10px" }}
+      >
+        <option>Available</option>
+       <option>Not Available</option>
+      </select>
+
+      <button
+        onClick={handleRegister}
+        style={{
+         width: "100%",
+         padding: "12px",
+         marginTop: "15px",
+         backgroundColor: "red",
+         color: "white",
+         border: "none",
+         borderRadius: "5px",
+        }}
+>
+  Register Donor
+</button>
+<h3 style={{ marginTop: "20px" }}>Registered Donors</h3>
+
+{donors.map((donor, index) => (
+    <p key={index}>{donor}</p>
+))} 
+    </div>
+    );
+}
+
+
+
+
+export default DonorForm;
